@@ -5,39 +5,145 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#c8102e">
 <title>كريبانو ودفعة الحلو — المنيو والطلب</title>
+<meta name="description" content="منيو كريبانو ودفعة الحلو: كريب حادق، بيتزا، فطير، مكرونات، بروست، وحلويات. اختار من المنيو وابعت طلبك على واتساب الفرع في دقيقة.">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="كريبانو ودفعة الحلو — المنيو والطلب">
+<meta property="og:description" content="كريب حادق على أصوله وحلويات دفعة الحلو. اطلب من المنيو على واتساب.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "كريبانو ودفعة الحلو",
+  "servesCuisine": ["كريب", "بيتزا", "فطير", "حلويات"],
+  "priceRange": "EGP",
+  "image": "img/hero.jpg",
+  "menu": "https://rabeaelzayate.github.io/crepiano-menu/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "شارع جمال عبدالناصر، العودة",
+    "addressCountry": "EG"
+  }
+}
+</script>
 </head>
 <body data-brand="c">
 
-<header class="topbar">
-  <div class="brands" id="brands">
-    <button class="brand-btn is-on" data-brand="c" type="button">كريبانو</button>
-    <button class="brand-btn" data-brand="h" type="button">دفعة الحلو</button>
-  </div>
-  <div class="branchline">
-    <span class="blabel">الطلب رايح لـ</span>
-    <button class="branch-btn" id="branchBtn" type="button">
-      <span id="branchName">—</span> <span class="caret">▾</span>
-    </button>
+<a class="skip" href="#menu">تخطى للمنيو</a>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="#top" aria-label="كريبانو ودفعة الحلو">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M4 20c0-7 5.4-12 12-12s12 5 12 12-5.4 8-12 8S4 27 4 20Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 18c1.8-2.6 4.2-3.9 7-3.9s5.2 1.3 7 3.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="logo-txt"><b>كريبانو</b><small>ودفعة الحلو</small></span>
+    </a>
+
+    <div class="brands" id="brands" role="tablist" aria-label="المطبخ">
+      <button class="brand-btn is-on" data-brand="c" type="button" role="tab" aria-selected="true">كريبانو</button>
+      <button class="brand-btn" data-brand="h" type="button" role="tab" aria-selected="false">دفعة الحلو</button>
+    </div>
+
+    <div class="hdr-actions">
+      <button class="branch-chip" id="branchBtn" type="button" aria-expanded="false" aria-controls="branchPanel">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="branchName">—</span>
+        <span class="caret" aria-hidden="true">▾</span>
+      </button>
+      <button class="cart-chip" id="cartTop" type="button" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h2l2.2 10.2A2 2 0 0 0 10.2 17h7.6a2 2 0 0 0 2-1.6L21 8H6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+        <b id="cbCount2">0</b>
+      </button>
+    </div>
   </div>
   <div class="branchpanel" id="branchPanel" hidden></div>
 </header>
 
-<div class="searchwrap">
-  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف… مثال: زنجر" autocomplete="off">
-</div>
+<main id="top">
 
-<nav class="tabs" id="tabs" aria-label="أقسام المنيو"></nav>
+  <section class="hero">
+    <img class="hero-img" src="img/hero.jpg" alt="كريب محشي بالشوكولاتة والفراولة مرشوش بالسكر" fetchpriority="high">
+    <div class="hero-veil"></div>
+    <div class="hero-in">
+      <p class="eyebrow">منيو وطلبات · العودة</p>
+      <h1><span class="l1">كريب على أصوله</span><span class="l2">وحلو يعدّل المزاج</span></h1>
+      <p class="hero-sub">كريبانو للحادق ودفعة الحلو للحلويات. اختار من المنيو، ضيف للسلة، وابعت طلبك على واتساب الفرع.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#cats">شوف المنيو</a>
+        <a class="btn btn-ghost" id="heroCall" href="tel:01158638725">اتصل بالفرع</a>
+      </div>
+      <ul class="hero-stats" id="heroStats"></ul>
+    </div>
+    <div class="hero-fade" aria-hidden="true"></div>
+  </section>
 
-<main id="menu" class="menu"></main>
-<p class="empty" id="empty" hidden>مفيش صنف بالاسم ده. جرّب كلمة تانية.</p>
+  <section class="kitchens" id="kitchens" aria-labelledby="kitchensTitle">
+    <div class="wrap">
+      <h2 class="kicker" id="kitchensTitle">مطبخين في مكان واحد</h2>
+      <div class="kitchen-grid" id="kitchenGrid"></div>
+    </div>
+  </section>
+
+  <section class="featured" id="featured" aria-labelledby="featuredTitle">
+    <div class="wrap">
+      <div class="sec-row">
+        <h2 class="kicker" id="featuredTitle">الأكثر طلباً</h2>
+        <span class="hintline">اضغط أضف وروح للسلة</span>
+      </div>
+      <div class="feat-rail" id="featRail"></div>
+    </div>
+  </section>
+
+  <section class="cats" id="cats" aria-labelledby="catsTitle">
+    <div class="wrap">
+      <div class="sec-row">
+        <h2 class="kicker" id="catsTitle">الأقسام</h2>
+        <span class="hintline" id="catsCount"></span>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <div class="menubar" id="menubar">
+    <div class="wrap menubar-in">
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف… مثال: زنجر" autocomplete="off" aria-label="ابحث في المنيو">
+        <button class="clearbtn" id="clearQ" type="button" aria-label="مسح البحث" hidden>✕</button>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="أقسام المنيو"></nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="menu" class="menu"></div>
+    <p class="empty" id="empty" hidden>مفيش صنف بالاسم ده. جرّب كلمة تانية.</p>
+  </div>
+
+  <section class="branches" id="branches" aria-labelledby="brTitle">
+    <div class="wrap">
+      <h2 class="kicker" id="brTitle">فروعنا</h2>
+      <div class="branch-grid" id="branchGrid"></div>
+    </div>
+  </section>
+
+</main>
 
 <footer class="foot">
-  <p>الأسعار بالجنيه المصري. الأسعار والتفاصيل بتتأكد مع الفرع وقت تنفيذ الطلب.</p>
+  <div class="wrap">
+    <p class="foot-brand">كريبانو · دفعة الحلو</p>
+    <p>الأسعار بالجنيه المصري. الأسعار والتفاصيل بتتأكد مع الفرع وقت تنفيذ الطلب.</p>
+  </div>
 </footer>
 
 <button class="cartbar" id="cartBar" type="button">
-  <span class="cb-right">🛒 السلة <b id="cbCount">0</b></span>
+  <span class="cb-right"><span class="cb-ico" aria-hidden="true">🛍</span> السلة <b id="cbCount">0</b></span>
   <span class="cb-left"><b id="cbTotal">0</b> ج.م</span>
 </button>
 
@@ -71,11 +177,13 @@
       </label>
     </form>
 
-    <div class="totalrow"><span>الإجمالي</span><b><span id="dTotal">0</span> ج.م</b></div>
-
-    <button class="send" id="sendBtn" type="button">إرسال الطلب على واتساب</button>
-    <button class="copy" id="copyBtn" type="button">نسخ الطلب</button>
     <p class="hint" id="sendHint">هيتفتح واتساب على رقم <b id="sendPhone">—</b> والطلب مكتوب جاهز — بص عليه وابعته.</p>
+
+    <div class="dfoot">
+      <div class="totalrow"><span>الإجمالي</span><b><span id="dTotal">0</span> ج.م</b></div>
+      <button class="send" id="sendBtn" type="button">إرسال الطلب على واتساب</button>
+      <button class="copy" id="copyBtn" type="button">نسخ الطلب</button>
+    </div>
   </div>
 </section>
 
