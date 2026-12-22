@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<title>كريبانو ودفعة الحلو — المنيو والطلب</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-brand="c">
+
+<header class="topbar">
+  <div class="brands" id="brands">
+    <button class="brand-btn is-on" data-brand="c" type="button">كريبانو</button>
+    <button class="brand-btn" data-brand="h" type="button">دفعة الحلو</button>
+  </div>
+  <div class="branchline">
+    <span class="blabel">الطلب رايح لـ</span>
+    <button class="branch-btn" id="branchBtn" type="button">
+      <span id="branchName">—</span> <span class="caret">▾</span>
+    </button>
+  </div>
+  <div class="branchpanel" id="branchPanel" hidden></div>
+</header>
+
+<div class="searchwrap">
+  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف… مثال: زنجر" autocomplete="off">
+</div>
+
+<nav class="tabs" id="tabs" aria-label="أقسام المنيو"></nav>
+
+<main id="menu" class="menu"></main>
+<p class="empty" id="empty" hidden>مفيش صنف بالاسم ده. جرّب كلمة تانية.</p>
+
+<footer class="foot">
+  <p>الأسعار بالجنيه المصري. الأسعار والتفاصيل بتتأكد مع الفرع وقت تنفيذ الطلب.</p>
+</footer>
+
+<button class="cartbar" id="cartBar" type="button">
+  <span class="cb-right">🛒 السلة <b id="cbCount">0</b></span>
+  <span class="cb-left"><b id="cbTotal">0</b> ج.م</span>
+</button>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="drawer" id="drawer" hidden aria-label="السلة والدفع">
+  <div class="dhead">
+    <h2>سلة الطلب</h2>
+    <button class="x" id="closeDrawer" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="dbody">
+    <div id="cartList" class="cartlist"></div>
+    <p class="cartempty" id="cartEmpty">السلة فاضية. ضيف حاجة من المنيو.</p>
+
+    <div class="to-branch">
+      <span>الطلب رايح لـ</span> <b id="drawerBranch">—</b>
+    </div>
+
+    <form id="checkout" class="form" autocomplete="on">
+      <label>الاسم
+        <input name="name" id="fName" required placeholder="اسمك">
+      </label>
+      <label>رقم الموبايل
+        <input name="phone" id="fPhone" required inputmode="tel" placeholder="01xxxxxxxxx">
+      </label>
+      <label>العنوان
+        <textarea name="addr" id="fAddr" rows="2" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
+      </label>
+      <label>ملاحظات
+        <textarea name="notes" id="fNotes" rows="2" placeholder="بدون بصل، حار، مقاس…"></textarea>
+      </label>
+    </form>
+
+    <div class="totalrow"><span>الإجمالي</span><b><span id="dTotal">0</span> ج.م</b></div>
+
+    <button class="send" id="sendBtn" type="button">إرسال الطلب على واتساب</button>
+    <button class="copy" id="copyBtn" type="button">نسخ الطلب</button>
+    <p class="hint" id="sendHint">هيتفتح واتساب على رقم <b id="sendPhone">—</b> والطلب مكتوب جاهز — بص عليه وابعته.</p>
+  </div>
+</section>
+
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

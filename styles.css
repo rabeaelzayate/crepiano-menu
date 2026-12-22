@@ -1,0 +1,160 @@
+/* كريبانو / دفعة الحلو — ستايل الموبايل أولاً، RTL */
+:root{
+  --red:#c8102e; --red-d:#8f0a20; --yellow:#ffc21a;
+  --blue:#0d5fa8; --blue-d:#08406f; --sky:#e8f2fb;
+  --ink:#1b1b1f; --muted:#6b6b76; --line:#e6e6ee; --bg:#faf9f7; --card:#fff;
+  --brand:var(--red); --brand-d:var(--red-d); --tint:#fff6e5; --tb:104px; --st1:104px; --st2:150px;
+  --r:14px; --shadow:0 2px 10px rgba(20,20,40,.08);
+}
+body[data-brand="h"]{ --brand:var(--blue); --brand-d:var(--blue-d); --tint:var(--sky); }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",Arial,sans-serif;
+  font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%;
+  padding-bottom:92px;
+}
+button{font:inherit; cursor:pointer; border:0; background:none; color:inherit}
+input,textarea{font:inherit; color:inherit}
+
+/* ===== الهيدر ===== */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  background:var(--brand); color:#fff; padding:8px 12px 10px;
+  border-bottom:3px solid var(--yellow);
+}
+body[data-brand="h"] .topbar{border-bottom-color:#7ec4ff}
+.brands{display:flex; gap:8px; justify-content:center}
+.brand-btn{
+  flex:1; max-width:190px; padding:9px 10px; border-radius:999px;
+  background:rgba(255,255,255,.16); color:#fff; font-weight:700; font-size:15px;
+  border:1.5px solid rgba(255,255,255,.35); white-space:nowrap;
+}
+.brand-btn.is-on{background:#fff; color:var(--brand); border-color:#fff}
+.branchline{display:flex; align-items:center; gap:8px; margin-top:8px; font-size:13px}
+.blabel{opacity:.85; white-space:nowrap}
+.branch-btn{
+  display:flex; align-items:center; gap:6px; max-width:100%;
+  background:rgba(0,0,0,.22); border-radius:999px; padding:6px 12px;
+  font-weight:700; font-size:14px; color:#fff; overflow:hidden;
+}
+.branch-btn #branchName{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.caret{opacity:.8; font-size:11px}
+.branchpanel{background:#fff; color:var(--ink); border-radius:12px; margin-top:8px; overflow:hidden; box-shadow:var(--shadow)}
+.branchpanel button{
+  display:block; width:100%; text-align:right; padding:11px 12px; border-bottom:1px solid var(--line);
+}
+.branchpanel button:last-child{border-bottom:0}
+.branchpanel button.is-on{background:var(--tint); font-weight:700}
+.branchpanel .bnum{display:block; font-size:12px; color:var(--muted); direction:ltr; text-align:right}
+.branchpanel .baddr{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+
+/* ===== البحث والتبويبات ===== */
+.searchwrap{position:sticky; top:var(--st1); z-index:25; background:var(--bg); padding:8px 12px 6px}
+#q{
+  width:100%; padding:11px 14px; border-radius:12px; border:1.5px solid var(--line);
+  background:#fff; box-shadow:var(--shadow);
+}
+#q:focus{outline:none; border-color:var(--brand)}
+.tabs{
+  position:sticky; top:var(--st2); z-index:24; background:var(--bg);
+  display:flex; gap:8px; overflow-x:auto; padding:6px 12px 10px;
+  scrollbar-width:none; border-bottom:1px solid var(--line);
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto; padding:8px 14px; border-radius:999px; background:#fff;
+  border:1.5px solid var(--line); font-size:14px; font-weight:600; color:#444; white-space:nowrap;
+}
+.tab.is-on{background:var(--brand); border-color:var(--brand); color:#fff}
+
+/* ===== المنيو ===== */
+.menu{padding:6px 12px 20px; max-width:760px; margin:0 auto}
+.sec-title{
+  display:flex; align-items:center; gap:8px; margin:20px 2px 10px;
+  font-size:19px; font-weight:800; color:var(--brand-d);
+}
+.sec-title::before{content:""; width:6px; height:22px; border-radius:3px; background:var(--brand)}
+.sec-note{font-size:12.5px; color:var(--muted); margin:-4px 2px 10px}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  padding:12px 14px; margin-bottom:10px; box-shadow:var(--shadow);
+}
+.card-head{display:flex; align-items:flex-start; gap:10px}
+.card-name{font-weight:700; font-size:16.5px; flex:1; word-break:break-word; line-height:1.35}
+.card-desc{font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.45}
+.prices{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+.pill{
+  padding:6px 11px; border-radius:10px; background:#f4f4f8; border:1.5px solid var(--line);
+  font-size:14px; font-weight:700; color:#333; display:flex; gap:6px; align-items:center;
+}
+.pill small{font-weight:600; color:var(--muted); font-size:11.5px}
+.pill.is-on{background:var(--brand); border-color:var(--brand); color:#fff}
+.pill.is-on small{color:rgba(255,255,255,.85)}
+.add{
+  align-self:center; padding:9px 14px; border-radius:11px; background:var(--brand); color:#fff;
+  font-weight:800; font-size:14px; white-space:nowrap;
+}
+.add:active{transform:scale(.97)}
+.single-price{font-weight:800; color:var(--brand-d); font-size:16px; white-space:nowrap}
+.noprice{font-size:12px; color:var(--muted); white-space:nowrap; align-self:center}
+.empty{text-align:center; color:var(--muted); padding:30px 16px}
+
+/* ===== شريط السلة ===== */
+.cartbar{
+  position:fixed; inset-inline:12px; bottom:12px; z-index:40;
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  background:var(--brand-d); color:#fff; padding:14px 18px; border-radius:16px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25); font-weight:800; font-size:15px;
+}
+.cartbar[data-n="0"]{opacity:.55}
+.cartbar b{font-size:16px}
+
+/* ===== الدروار ===== */
+.scrim{position:fixed; inset:0; background:rgba(10,10,20,.5); z-index:45}
+.drawer{
+  position:fixed; z-index:50; inset-inline:0; bottom:0; max-height:92vh;
+  background:#fff; border-radius:18px 18px 0 0; display:flex; flex-direction:column;
+  box-shadow:0 -8px 30px rgba(0,0,0,.25);
+}
+@media(min-width:720px){
+  .drawer{inset-inline-start:auto; inset-inline-end:0; top:0; bottom:0; width:420px; max-height:none; border-radius:0}
+}
+.dhead{display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--line)}
+.dhead h2{margin:0; font-size:17px; color:var(--brand-d)}
+.x{font-size:18px; padding:4px 8px; color:var(--muted)}
+.dbody{padding:12px 16px 22px; overflow-y:auto; -webkit-overflow-scrolling:touch}
+.cartlist{display:flex; flex-direction:column; gap:10px}
+.cartempty{color:var(--muted); text-align:center; padding:18px 0; font-size:14px}
+.ci{display:flex; gap:10px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:9px 10px}
+.ci-info{flex:1; min-width:0}
+.ci-name{font-weight:700; font-size:14.5px; word-break:break-word}
+.ci-size{font-size:12px; color:var(--muted)}
+.ci-price{font-weight:800; font-size:13.5px; color:var(--brand-d); white-space:nowrap}
+.qty{display:flex; align-items:center; gap:2px; border:1.5px solid var(--line); border-radius:10px; overflow:hidden}
+.qty button{width:32px; height:32px; font-size:17px; font-weight:800; color:var(--brand); background:#f7f7fb}
+.qty span{min-width:26px; text-align:center; font-weight:800; font-size:14px}
+.to-branch{
+  margin:14px 0 6px; padding:10px 12px; border-radius:12px; background:var(--tint);
+  font-size:13.5px; border:1px solid rgba(0,0,0,.06);
+}
+.to-branch b{color:var(--brand-d)}
+.form{display:flex; flex-direction:column; gap:10px; margin-top:10px}
+.form label{font-size:13px; font-weight:700; color:#3a3a45; display:flex; flex-direction:column; gap:5px}
+.form input,.form textarea{
+  padding:10px 12px; border-radius:11px; border:1.5px solid var(--line); background:#fbfbfd; font-weight:500;
+}
+.form input:focus,.form textarea:focus{outline:none; border-color:var(--brand); background:#fff}
+.totalrow{display:flex; justify-content:space-between; align-items:center; margin:14px 0 10px; font-size:16px; font-weight:800}
+.totalrow b{color:var(--brand-d); font-size:19px}
+.send{width:100%; padding:15px; border-radius:14px; background:#25d366; color:#073b1c; font-weight:900; font-size:16.5px}
+.send[disabled]{background:#d8d8de; color:#8a8a95}
+.copy{width:100%; margin-top:8px; padding:11px; border-radius:12px; background:#f1f1f6; font-weight:700; font-size:14px}
+.hint{font-size:12px; color:var(--muted); text-align:center; margin:10px 0 0; line-height:1.5}
+.foot{max-width:760px; margin:0 auto; padding:0 16px 20px; color:var(--muted); font-size:12px; text-align:center}
+.toast{
+  position:fixed; inset-inline:0; bottom:96px; z-index:60; display:flex; justify-content:center; pointer-events:none;
+}
+.toast span{background:#1b1b1f; color:#fff; padding:10px 16px; border-radius:999px; font-size:13.5px; font-weight:700}
